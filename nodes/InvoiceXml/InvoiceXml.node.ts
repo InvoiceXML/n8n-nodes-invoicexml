@@ -141,6 +141,13 @@ export class InvoiceXml implements INodeType {
 						action: 'Create an invoice',
 					},
 					{
+						name: 'Detect Type',
+						value: 'extractMeta',
+						description:
+							'Tell whether a file is a ZUGFeRD or Factur-X PDF, a CII or UBL e-invoice or a regular file, with its profile and the validation to run next',
+						action: 'Detect the type of a file',
+					},
+					{
 						name: 'Extract Data',
 						value: 'extract',
 						description: 'Read the invoice data embedded in a ZUGFeRD or Factur-X PDF',
@@ -199,7 +206,10 @@ export class InvoiceXml implements INodeType {
 				type: 'string',
 				required: true,
 				displayOptions: {
-					show: { resource: ['invoice'], operation: ['convert', 'extract', 'render', 'validate'] },
+					show: {
+						resource: ['invoice'],
+						operation: ['convert', 'extract', 'extractMeta', 'render', 'validate'],
+					},
 				},
 				default: 'data',
 				hint: 'The name of the input binary field that holds the invoice file',
@@ -308,6 +318,11 @@ async function runOperation(
 			await invoiceXmlRequest.call(this, i, '/extract/json', form),
 		);
 		return { json: result.invoice, pairedItem: { item: i } };
+	}
+
+	if (operation === 'extractMeta') {
+		const meta = parseJson<IDataObject>(await invoiceXmlRequest.call(this, i, '/extract/meta', form));
+		return { json: meta, pairedItem: { item: i } };
 	}
 
 	if (operation === 'convert') {
