@@ -79,7 +79,7 @@ const EXAMPLE_INVOICE = {
 		electronicAddress: { identifier: '991-12345-67', schemeId: '0204' },
 	},
 	invoicingPeriod: { startDate: '2026-05-01', endDate: '2026-05-31' },
-	paymentDetails: { paymentAccountIdentifier: 'DE89370400440532013000' },
+	paymentDetails: { paymentAccounts: [{ paymentAccountIdentifier: 'DE89370400440532013000' }] },
 	lines: [
 		{
 			quantity: 10,
